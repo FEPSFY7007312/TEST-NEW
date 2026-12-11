@@ -4,280 +4,313 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Can a powered soft robotic exosuit offset the metabolic cost of its own weight during loaded walking?</title>
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-
   <style>
-    table {
-      font-family: arial, sans-serif;
-      border-collapse: collapse;
-      width: 30%;
+    /* Page and type */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #223441;
+      font-family: "Georgia Pro", Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.65;
     }
 
-    td, th {
-      border: 1px solid #dddddd;
-      text-align: left;
-      padding: 8px;
+    .page {
+      max-width: 1110px;
+      margin: 0 auto;
+      padding: 0 32px 48px;
     }
 
-    tr:nth-child(even) {
-      background-color: #dddddd;
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { max-width: 960px; margin: 30px 0 34px; font-size: 46px; font-weight: normal; }
+    h2 { margin: 36px 0 12px; font-size: 30px; }
+    p { margin: 0 0 16px; }
+
+    a { color: #075e65; text-underline-offset: 3px; }
+    a:hover { color: #153449; }
+    a:focus-visible, button:focus-visible, .table-wrap:focus-visible {
+      outline: 3px solid #b26a1a;
+      outline-offset: 3px;
     }
 
-    .ex1 {
-      margin-left: 250px;
+    /* University identity sits above the article title. */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid #becdce;
+    }
+    .banner { display: block; width: 208px; max-width: 100%; height: auto; }
+    .course, aside, figcaption, caption, table, footer {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .course { margin: 0; text-align: right; font-size: 14px; color: #475c68; }
+
+    /* Contents and assessment details share a narrow left column. */
+    .layout {
+      display: grid;
+      grid-template-columns: 206px minmax(0, 1fr);
+      gap: 48px;
+      border-top: 3px solid #155d62;
+      padding-top: 28px;
+    }
+    aside { font-size: 15px; line-height: 1.5; }
+    aside h2 { margin: 0 0 12px; font-size: 18px; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin-bottom: 8px; }
+    nav a { display: inline-block; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .page-details { border-top: 1px solid #cedada; margin-top: 20px; padding-top: 16px; }
+    #totalWordCount { margin-bottom: 10px; font-size: 14px; }
+    button {
+      padding: 7px 11px;
+      background: white;
+      color: #174e54;
+      border: 1px solid #729093;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #eaf3f2; }
+    #last-updated { margin: 6px 0 0; font-size: 13px; color: #455963; }
+
+    main { min-width: 0; max-width: 72ch; }
+    .abstract {
+      background: #edf4f3;
+      border-left: 4px solid #277875;
+      padding: 20px 24px;
+    }
+    .abstract h2 { margin: 0 0 8px; font-size: 23px; }
+    .abstract p { margin: 0; }
+    #MainArticle h2 { padding-top: 16px; border-top: 1px solid #d5dfe0; }
+    #MainArticle h2:first-child { padding-top: 0; border: 0; }
+
+    /* Keep captions with their figures. The graph needs more room than the diagram. */
+    figure { margin: 24px auto; max-width: 100%; }
+    .suit { width: 340px; }
+    .graph { width: 550px; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption, caption { font-size: 15px; line-height: 1.5; text-align: left; }
+    figcaption { padding-top: 9px; color: #425661; }
+
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table { width: 100%; min-width: 530px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+    caption { font-weight: bold; margin-bottom: 9px; }
+    th, td { padding: 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #cdd8da; }
+    th { background: #204c54; color: white; }
+    tbody tr:nth-child(even) { background: #f0f5f5; }
+    .references p { font-size: 16px; overflow-wrap: anywhere; }
+    video { display: block; width: 100%; max-width: 640px; height: auto; margin: 12px 0; }
+    footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #cedada; font-size: 15px; }
+
+    /* Stack the contents above the article on small screens. */
+    @media (max-width: 760px) {
+      .page { padding: 0 18px 32px; }
+      body { font-size: 18px; }
+      h1 { font-size: 34px; margin: 22px 0; }
+      h2 { font-size: 26px; }
+      .masthead { flex-wrap: wrap; padding: 16px 0; }
+      .banner { width: 164px; }
+      .course { text-align: left; }
+      .layout { display: block; padding-top: 18px; }
+      nav ul { display: flex; flex-wrap: wrap; gap: 5px 16px; }
+      nav li { margin: 0; }
+      .page-details { margin: 14px 0 22px; padding-top: 10px; }
+      .abstract { padding: 16px; }
     }
 
-    .mySlides {
-      display: none;
-    }
-    
-img, video {
-  max-width: 100%;
-  height: auto;
-    
   </style>
 </head>
+<body>
+  <div class="page" id="top">
+    <header>
+      <div class="masthead">
+        <img class="banner" src="download.png" alt="University of Surrey">
+        <p class="course">ENG0018 Computer Laboratory 2026/27<br>Student URN: 7007312</p>
+      </div>
+      <h1>Can a powered soft robotic exosuit offset the metabolic cost of its own weight during loaded walking?</h1>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ul>
+            <li><a href="#Abstract">Abstract</a></li>
+            <li><a href="#Introduction">The cost of carrying a load</a></li>
+            <li><a href="#Analysis">How the suit assists a step</a></li>
+            <li><a href="#Results">Walking with and without the suit</a></li>
+            <li><a href="#ResultsDiscussion">How far the findings apply</a></li>
+            <li><a href="#Conclusion">Conclusion</a></li>
+            <li><a href="#References">References</a></li>
+            <li><a href="#Presentation">Presentation</a></li>
+          </ul>
+        </nav>
+        <div class="page-details">
+          <p id="totalWordCount"></p>
+          <button type="button" onclick="getLastUpdatedTime()">Verify last modified time</button>
+          <p id="last-updated" aria-live="polite"></p>
+        </div>
+      </aside>
 
-<body style="background-color: #FFFFFF; margin-left: 50px;">
+      <main>
+        <section class="abstract">
+          <h2 id="Abstract">Abstract</h2>
+          <p id="Abstract_InText">
+            Can a powered exosuit save enough energy to offset the effort of carrying it?
+            In <a href="#refLee">Lee et al. (2018)</a>, seven men walked on a treadmill
+            carrying a 6.8 kg rucksack. All seven used less energy per second with the
+            powered suit than with the rucksack alone. The average individual reduction
+            in net metabolic rate, the energy used per second above standing level, was
+            14.9%. In <a href="#refPanizzolo">Panizzolo et al. (2016)</a>, walkers wore
+            the suit throughout. They used 7.3% less net metabolic power with assistance
+            than with the suit switched off and 6.6 kg removed from the pack.
+            <a href="#refAsbeck">Asbeck et al. (2015)</a> estimated that an earlier
+            prototype increased the overall energy cost. The direct evidence therefore
+            supports a benefit for one device during short, steady treadmill walks.
+          </p>
+        </section>
+        <div id="MainArticle">
+          <h2 id="Introduction">The cost of carrying a load</h2>
+          <div id="Introduction_InText">
+           <p>At a fixed walking speed, carrying a heavier rucksack increases the rate at which the body uses energy (<a href="#refBastien">Bastien et al., 2005</a>). A powered soft exosuit adds mass, but its motors help move the legs. Does the walker use less energy to carry the same rucksack with the suit?</p>
+          <p>Net metabolic rate is walking metabolic power minus standing metabolic power, divided by the individual’s body mass (<a href="#refLee">Lee et al., 2018</a>). A watt is one joule per second. A lower value means the walker uses energy more slowly. To find out whether the suit offsets its own weight, we need to compare walkers carrying the same rucksack at the same speed with and without the suit.</p>
+          </div>
+          <h2 id="Analysis">How does the suit assist a step?</h2>
+          <p id="Analysis_InText">
+           <a href="#refHuang">Huang and Kuo (2014)</a> found that the ankle did more work to push the walker off the ground as the backpack mass increased. In the suit assessed by <a href="#refLee">Lee et al. (2018)</a>, motors on the rucksack pull cables that tighten textile straps. Figure 1 shows how the straps guide the pull of the cables. One set helps the walker push off at the ankle and bend the hip. Another helps straighten the hip as the leg takes the walker’s weight.
+          </p>
+        <figure class="suit">
+          <img src="exosuit.webp.png" alt="Exosuit straps assisting the hip and ankle">
+          <figcaption id="Figure1Caption">Figure 1. How the exosuit directs force at the hip and ankle.
+          Cropped from <a href="#refLee">Lee et al. (2018)</a>, Figure 1b, 
+          under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        </figure>
+          <h2 id="Results">What changes when the suit is removed?</h2>
+          <p id="Results_InText">
+            <a href="#refLee">Lee et al. (2018)</a> tested seven healthy men who had walked with the suit before. Each one carried the same 6.8 kg rucksack at 1.5 m/s on a treadmill. Each participant walked with the suit powered on, with it switched off and with it removed.
+        </p>
+        <p>With the rucksack alone, mean net metabolic rate was 4.35 W/kg. With the powered suit it was 3.70 W/kg. The mean of the seven individual percentage reductions was 14.9%. Figure 2 shows that every participant had a lower rate with the powered suit. Individual reductions ranged from 11.3% to 19.6%. For example, participant 1 went from 3.77 to 3.16 W/kg (<a href="#refLee">Lee et al., 2018, Table 1</a>).
+          </p>
+        <figure class="graph">
+          <img src="NMR.webp.png"
+             alt="All seven walkers had a lower net metabolic rate with the powered suit than with the rucksack alone.">
+          <figcaption id="Figure2Caption">Figure 2. Net metabolic rate while carrying a 6.8 kg rucksack.
+          Each line joins one participant’s values with and without the powered suit.
+          Values were calculated by subtracting each participant’s standing rate
+          from their walking rates using <a href="#refLee">Lee et al. (2018), Table 1</a>.</figcaption>
+        </figure>
 
-  <!-- Banner and title -->
-  <img src="download.png" alt="Banner" width="1200" height="300">
-  <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-  <h2>Student URN: 7007312</h2>
-  <hr>
-  <h2 style="font-family: calibri;"><b>Can a powered soft robotic exosuit offset the metabolic cost of its own weight during loaded walking?</b></h2>
+        <p>
+        Switching on the suit reduced net metabolic rate by 22.0% compared with wearing it unpowered (<a href="#refLee">Lee et al., 2018, Figure 7</a>). This measures the benefit for a walker already carrying the device. For someone deciding whether to wear it, the relevant comparison is with the rucksack alone.
+        </p>
+        <p>
+        <a href="#refPanizzolo">Panizzolo et al. (2016)</a> tested seven load carriers at the same treadmill speed. As Table 1 shows, they wore the suit throughout. With a load equivalent to 30% of each walker’s body mass, powering the suit reduced net metabolic power by 14.2% compared with walking with it switched off at the same load. A third condition tested whether the assistance could offset the cost of a heavier pack.
+        </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Study comparison table">
+        <table id="ResultsTable">
+            <caption>Table 1. The main comparisons made in each treadmill study.
+            </caption>
 
-  <!-- Table of contents -->
-  <table>
-    <tr>
-      <th><h3>Table of contents</h3></th>
-    </tr>
-    <tr>
-      <td><a href="#Abstract">Abstract</a></td>
-    </tr>
-    <tr>
-      <td><a href="#Introduction">Introduction - The cost of carrying a load.</a></td>
-    </tr>
-    <tr>
-      <td><a href="#Analysis">How do exosuits support the walker taking a step?</a></td>
-    </tr>
-     <tr>
-      <td><a href="#Results">What changes when the suit is removed?</a></td>
-    </tr>
-    <tr>
-      <td><a href="#ResultsDiscussion">How far do these findings apply?</a></td>
-    </tr>
-     <tr>
-      <td><a href="#Conclusion">Conclusion?</a></td>
-    </tr>
-    <tr>
-      <td><a href="#References">References</a></td>
-    </tr>
-    <tr>
-  <td><a href="#Presentation">Presentation</a></td>
-</tr>
-  </table>
+            <tr>
+              <th scope="col">Study</th>
+              <th scope="col">Powered walking condition</th>
+              <th scope="col">Comparison condition</th>
+              <th scope="col">Mean reduction in net metabolic rate</th>
+            </tr>
 
+          <tr>
+            <td><a href="#refLee">Lee et al. (2018)</a></td>
+            <td>Powered suit and 6.8 kg rucksack</td>
+            <td>Same rucksack without the suit</td>
+            <td>14.9%</td>
+          </tr>
 
-
-  <!-- Last modified time -->
-  <div id="last-updated">Click the button to check the last update time.</div>
-  <button onclick="getLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-  </button>
-
-
+          <tr>
+            <td><a href="#refPanizzolo">Panizzolo et al. (2016)</a></td>
+            <td>Powered suit with a load equivalent to 30% of body mass</td>
+            <td>Unpowered suit with 6.6 kg removed from the backpack</td>
+            <td>7.3%</td>
+          </tr>
+        </table>
+        </div>
   
-  <!-- Word count -->
-  <p id="totalWordCount"></p>
-  <hr>
+          <p>
+            In the third condition, the researchers switched off the suit and removed 6.6 kg from the backpack, matching the mass of the suit. Even with the heavier backpack, walkers used 7.3% less net metabolic power on average with assistance. Removing mass from the pack still leaves the straps and cables on the legs. Of the two treadmill studies in Table 1, only <a href="#refLee">Lee et al. (2018)</a> directly measured the difference made by wearing the complete powered device.
+          </p>
+          <h2 id="ResultsDiscussion">How far do the findings apply?</h2>
+          <p id="ResultsDiscussion_InText">
+        In <a href="#refLee">Lee et al. (2018)</a>, each walker served as his own comparison. All seven had used the suit before, so the study tells us little about first-time users. Each trial lasted five minutes, and the no-suit trial always came last. If walkers were more tired by the final trial, the apparent saving from wearing the suit could be too large. If practice made walking easier, the saving could be too small.
+        </p>
+        <p><a href="#refPanizzolo">Panizzolo et al. (2016)</a> familiarised participants with the suit beforehand and randomised the order of all three conditions. This reduced the risk that the trial order would end up favouring just one condition. The studies used different participants, devices and comparison conditions. Their percentages therefore cannot tell us how changing the rucksack load alone affects the benefit.
 
+        </p>
+        <p><a href="#refAsbeck">Asbeck et al. (2015)</a> tested an earlier exosuit. At its best-performing setting, four participants used 6.4% less metabolic energy on average than when they wore the same suit with its cables slack. Using preliminary measurements of the cost of carrying the 10.1 kg device, the researchers estimated that walking with the powered suit required 9.3% more energy overall than walking without it. They did not measure that difference directly.
+        </p>
+          <h2 id="Conclusion">Conclusion</h2>
+          <p id="Conclusion_InText">
+        The powered suit in <a href="#refLee">Lee et al. (2018)</a> more than offset its added burden during short, steady treadmill walking with a 6.8 kg rucksack. Establishing whether the benefit persists on longer walks, uneven terrain or different payloads would require repeating the powered and no-suit trials under those conditions.
+          </p>
 
+        </div>
+        <section class="references">
+          <h2 id="References">References</h2>
+          <p id="refAsbeck">
+          Asbeck, A.T., De Rossi, S.M.M., Holt, K.G. and Walsh, C.J. (2015) ‘A biologically inspired soft exosuit for walking assistance’, 
+          <i>The International Journal of Robotics Research</i>, 34(6), pp. 744–762. Available at: 
+           <a href="https://doi.org/10.1177/0278364914562476">https://doi.org/10.1177/0278364914562476</a>.
+            <a href="https://biodesign.seas.harvard.edu/sites/g/files/omnuum11441/files/biodesignlab/files/2015_-_asbeck_-_ijrr_-_a_biologically_inspired_soft_exosuit_for_walking_assistance.pdf">Full text</a>.
+          </p>
+
+          <p id="refBastien">
+            Bastien, G.J., Willems, P.A., Schepens, B. and Heglund, N.C. (2005)
+            ‘Effect of load and speed on the energetic cost of human walking’,
+            <i>European Journal of Applied Physiology</i>, 94(1–2), pp. 76–83.
+            Available at:
+            <a href="https://doi.org/10.1007/s00421-004-1286-z">https://doi.org/10.1007/s00421-004-1286-z</a>.
+            <a href="https://research.dial.uclouvain.be/server/api/core/bitstreams/245b4dfe-ed35-44ba-8412-3794aa0dcc26/content#page=21">Author’s thesis, chapter 1</a>.
+          </p>
+
+          <p id="refHuang">
+            Huang, T.-W.P. and Kuo, A.D. (2014)
+            ‘Mechanics and energetics of load carriage during human walking’,
+            <i>Journal of Experimental Biology</i>, 217(4), pp. 605–613.
+            Available at:
+            <a href="https://doi.org/10.1242/jeb.091587">https://doi.org/10.1242/jeb.091587</a>.
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3922835/">Full text</a>.
+          </p>
+
+          <p id="refLee">
+          Lee, S., Kim, J., Baker, L., Long, A., Karavas, N., Menard, N., Galiana, I. and Walsh, C.J. (2018) ‘Autonomous multi-joint soft exosuit with augmentation-power-based control parameter tuning reduces energy cost of loaded walking’, 
+          <i>Journal of NeuroEngineering and Rehabilitation</i>, 15, article 66.
+          Available at: 
+          <a href="https://doi.org/10.1186/s12984-018-0410-y">
+            https://doi.org/10.1186/s12984-018-0410-y</a>.
+            </p>
   
-  <!-- Abstract -->
-  <hr>
-  <h3 id="Abstract">Abstract</h3>
- <p id="Abstract_InText">
-  Can a powered exosuit save enough energy to offset the effort of carrying it?
-  In <a href="#refLee">Lee et al. (2018)</a>, seven men walked on a treadmill
-  carrying a 6.8 kg rucksack. All seven used less energy per second with the
-  powered suit than with the rucksack alone. The average individual reduction
-  in net metabolic rate, the energy used per second above standing level, was
-  14.9%. In <a href="#refPanizzolo">Panizzolo et al. (2016)</a>, walkers wore
-  the suit throughout. They used 7.3% less net metabolic power with assistance
-  than with the suit switched off and 6.6 kg removed from the pack.
-  <a href="#refAsbeck">Asbeck et al. (2015)</a> estimated that an earlier
-  prototype increased the overall energy cost. The direct evidence therefore
-  supports a benefit for one device during short, steady treadmill walks.
-</p>
-
-
-<div id="MainArticle">
-  
-  <!-- Introduction -->
-  <hr>
-  <h3 id="Introduction">Introduction - The cost of carrying a load</h3>
-  <div id="Introduction_InText">
-   <p>At a fixed walking speed, carrying a heavier rucksack increases the rate at which the body uses energy (<a href="#refBastien">Bastien et al., 2005</a>). A powered soft exosuit adds mass, but its motors help move the legs. Does the walker use less energy to carry the same rucksack with the suit?</p>
-  <p>Net metabolic rate is walking metabolic power minus standing metabolic power, divided by the individual’s body mass (<a href="#refLee">Lee et al., 2018</a>).. A watt is one joule per second. A lower value means the walker uses energy more slowly. To find out whether the suit offsets its own weight, we need to compare walkers carrying the same rucksack at the same speed with and without the suit.</p>
+          <p id="refPanizzolo">
+            Panizzolo, F.A., Galiana, I., Asbeck, A.T., Siviy, C., Schmidt, K.,
+            Holt, K.G. and Walsh, C.J. (2016)
+            ‘A biologically-inspired multi-joint soft exosuit that can reduce the energy
+            cost of loaded walking’,
+            <i>Journal of NeuroEngineering and Rehabilitation</i>, 13, article 43.
+            Available at:
+            <a href="https://doi.org/10.1186/s12984-016-0150-9">https://doi.org/10.1186/s12984-016-0150-9</a>.
+          </p>
+        </section>
+        <section>
+          <h2 id="Presentation">Presentation</h2>
+          <video controls preload="none" src="presentation.mp4" aria-label="Narrated exosuit presentation"></video>
+          <p><a href="presentation.mp4">Open the narrated presentation</a></p>
+        </section>
+      </main>
+    </div>
+    <footer><a href="#top">Back to top</a></footer>
   </div>
-
-  
-  <!-- Analysis ONE -->
-  <hr>
-  <h3 id="Analysis">How do exosuits support the walker taking a step?</h3>
-  <p id="Analysis_InText">
-   <a href="#refHuang">Huang and Kuo (2014)</a> found that the ankle did more work to push the walker off the ground as the backpack mass increased. In the suit assessed by <a href="#refLee">Lee et al. (2018)</a>, motors on the rucksack pull cables that tighten textile straps. Figure 1 shows how the straps guide the pull of the cables. One set helps the walker push off at the ankle and bend the hip. Another helps straighten the hip as the leg takes the walker’s weight.
-  </p>
-
-  
-<!-- Figure 1-->
-<img src="exosuit.webp.png" alt="Exosuit straps assisting the hip and ankle">
-  
-<p id="Figure1Caption">
-  Figure 1. How the exosuit directs force at the hip and ankle.
-  Cropped from <a href="#refLee">Lee et al. (2018)</a>, Figure 1b, 
-  under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-</p>
-
-<!-- Analysis TWO -->
-  <hr>
-  <h3 id="Results">What changes when the suit is removed?</h3>
-  <p id="Results_InText">
-    <a href="#refLee">Lee et al. (2018)</a> tested seven healthy men who had walked with the suit before. Each one carried the same 6.8 kg rucksack at 1.5 m/s on a treadmill. Each participant walked with the suit powered on, with it switched off and with it removed.
-With the rucksack alone, mean net metabolic rate was 4.35 W/kg. With the powered suit it was 3.70 W/kg. The mean of the seven individual percentage reductions was 14.9%. Figure 2 shows that every participant had a lower rate with the powered suit. Individual reductions ranged from 11.3% to 19.6%. For example, participant 1 went from 3.77 to 3.16 W/kg (<a href="#refLee">Lee et al., 2018, Table 1</a>).
-  </p>
-
-<!-- Figure 2 -->
-<img src="NMR.webp.png"
-     alt="All seven walkers had a lower net metabolic rate with the powered suit than with the rucksack alone.">
-
-<p id="Figure2Caption">
-  Figure 2. Net metabolic rate while carrying a 6.8 kg rucksack.
-  Each line joins one participant’s values with and without the powered suit.
-  Values were calculated by subtracting each participant’s standing rate
-  from their walking rates using <a href="#refLee">Lee et al. (2018), Table 1</a>.
-</p>
-
-<p>
-Switching on the suit reduced net metabolic rate by 22.0% compared with wearing it unpowered (<a href="#refLee">Lee et al., 2018, Figure 7</a>). This measures the benefit for a walker already carrying the device. For someone deciding whether to wear it, the relevant comparison is with the rucksack alone.
-</p>
-<p>
-<a href="#refPanizzolo">Panizzolo et al. (2016)</a> tested seven load carriers at the same treadmill speed. As Table 1 shows, they wore the suit throughout. With a load equivalent to 30% of each walker’s body mass, powering the suit reduced net metabolic power by 14.2% compared with walking with it switched off at the same load. A third condition tested whether the assistance could offset the cost of a heavier pack.
-</p>
-
-
-
-<!-- Table 1 -->
-  <table id="ResultsTable" style="width: 100%;">
-    <caption>Table 1. The main comparisons made in each treadmill study.
-    </caption>
-
-    <tr>
-      <th>Study</th>
-      <th>Powered walking condition</th>
-      <th>Comparison condition</th>
-      <th>Mean reduction in net metabolic rate</th>
-    </tr>
-
-  <tr>
-    <td><a href="#refLee">Lee et al. (2018)</a></td>
-    <td>Powered suit and 6.8 kg rucksack</td>
-    <td>Same rucksack without the suit</td>
-    <td>14.9%</td>
-  </tr>
-
-  <tr>
-    <td><a href="#refPanizzolo">Panizzolo et al. (2016)</a></td>
-    <td>Powered suit with a load equivalent to 30% of body mass</td>
-    <td>Unpowered suit with 6.6 kg removed from the backpack</td>
-    <td>7.3%</td>
-  </tr>
-</table>
-  
-  <p>
-    In the third condition, the researchers switched off the suit and removed 6.6 kg from the backpack, matching the mass of the suit. Even with the heavier backpack, walkers used 7.3% less net metabolic power on average with assistance. Removing mass from the pack still leaves the straps and cables on the legs. Of the two treadmill studies in Table 1, only <a href="#refLee">Lee et al. (2018)</a> directly measured the difference made by wearing the complete powered device.
-  </p>
-
-
-<!-- Results Discussion -->
-  <hr>
-  <h3 id="ResultsDiscussion">How far do the findings apply?</h3>
-  <p id="ResultsDiscussion_InText">
-In <a href="#refLee">Lee et al. (2018)</a>, each individual served as their own comparison, and these individuals with prior experience say little about first-time users. Each trial lasted five minutes, and the no-suit trial always came last. If walkers were more tired by the final trial, the apparent saving from wearing the suit could be too large. If practice made walking easier, the saving could be too small.
-<a href="#refPanizzolo">Panizzolo et al. (2016)</a> familiarised participants with the suit beforehand and randomised the order of all three conditions. This reduced the risk that the trial order would end up favouring just one condition. The studies used different participants, devices and comparison conditions. Their percentages therefore cannot tell us how changing the rucksack load alone affects the benefit.
-
-An earlier prototype helps show why this distinction is significant. <a href="#refAsbeck">Asbeck et al. (2015)</a> tested an earlier exosuit. At its best-performing setting, four participants used 6.4% less metabolic energy on average than when they wore the same suit with its cables slack. Using preliminary measurements of the cost of carrying the 10.1 kg device, the researchers estimated that walking with the powered suit required 9.3% more energy overall than walking without it. They did not measure that difference directly.
-</p>
-
-<!-- Conclusion -->
-  <hr>
-  <h3 id="Conclusion">Conclusion</h3>
-  <p id="Conclusion_InText">
-The powered suit in <a href="#refLee">Lee et al. (2018)</a> more than offset its added burden during short, steady treadmill walking with a 6.8 kg rucksack. Establishing whether the benefit persists on longer walks, uneven terrain or different payloadswould require repeating the powered and no-suit trials under those conditions.
-  </p>
-
-</div>
-  
-  
-  <!-- References -->
-  
-  <hr>
-  <h3 id="References">References</h3>
-
-<p id="refAsbeck">
-Asbeck, A.T., De Rossi, S.M.M., Holt, K.G. and Walsh, C.J. (2015) ‘A biologically inspired soft exosuit for walking assistance’, 
-<i>The International Journal of Robotics Research</i>, 34(6), pp. 744–762. Available at: 
- <a href="https://doi.org/10.1177/0278364914562476">https://doi.org/10.1177/0278364914562476</a>.
-  <a href="https://biodesign.seas.harvard.edu/sites/g/files/omnuum11441/files/biodesignlab/files/2015_-_asbeck_-_ijrr_-_a_biologically_inspired_soft_exosuit_for_walking_assistance.pdf">Full text</a>.
-</p>
-
-  
-<p id="refBastien">
-  Bastien, G.J., Willems, P.A., Schepens, B. and Heglund, N.C. (2005)
-  ‘Effect of load and speed on the energetic cost of human walking’,
-  <i>European Journal of Applied Physiology</i>, 94(1–2), pp. 76–83.
-  Available at:
-  <a href="https://doi.org/10.1007/s00421-004-1286-z">https://doi.org/10.1007/s00421-004-1286-z</a>.
-  <a href="https://research.dial.uclouvain.be/server/api/core/bitstreams/245b4dfe-ed35-44ba-8412-3794aa0dcc26/content#page=21">Author’s thesis, chapter 1</a>.
-</p>
-
-  
-<p id="refHuang">
-  Huang, T.-W.P. and Kuo, A.D. (2014)
-  ‘Mechanics and energetics of load carriage during human walking’,
-  <i>Journal of Experimental Biology</i>, 217(4), pp. 605–613.
-  Available at:
-  <a href="https://doi.org/10.1242/jeb.091587">https://doi.org/10.1242/jeb.091587</a>.
-  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3922835/">Full text</a>.
-</p>
-
-<p id="refLee">
-Lee, S., Kim, J., Baker, L., Long, A., Karavas, N., Menard, N., Galiana, I. and Walsh, C.J. (2018) ‘Autonomous multi-joint soft exosuit with augmentation-power-based control parameter tuning reduces energy cost of loaded walking’, 
-<i>Journal of NeuroEngineering and Rehabilitation</i>, 15, article 66.
-Available at: 
-<a href="https://doi.org/10.1186/s12984-018-0410-y">
-  https://doi.org/10.1186/s12984-018-0410-y</a>.
-  </p>
-  
-<p id="refPanizzolo">
-  Panizzolo, F.A., Galiana, I., Asbeck, A.T., Siviy, C., Schmidt, K.,
-  Holt, K.G. and Walsh, C.J. (2016)
-  ‘A biologically-inspired multi-joint soft exosuit that can reduce the energy
-  cost of loaded walking’,
-  <i>Journal of NeuroEngineering and Rehabilitation</i>, 13, article 43.
-  Available at:
-  <a href="https://doi.org/10.1186/s12984-016-0150-9">https://doi.org/10.1186/s12984-016-0150-9</a>.
-</p>
-
-<hr>
-<h3 id="Presentation">Presentation</h3>
-<video controls width="800" src="presentation.mp4"></video>
-<p><a href="presentation.mp4">Open the narrated presentation</a></p>
-
-  
-<!-- Last updated Time -->
-  
   <script>
    
     async function getLastUpdatedTime() {
